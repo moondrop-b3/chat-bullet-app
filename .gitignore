@@ -1,0 +1,33 @@
+# ドキュメント (ローカルのみ)
+PLAN.md
+LOG.md
+
+# Copilot instructions (ローカルのみ)
+.github/
+
+# 依存・ビルド成果物
+node_modules
+out/
+dist/
+nul
+*.tsbuildinfo
+
+# 未使用ローカルディレクトリ
+web-data/
+
+# エディタ・ツールのローカル設定
+.claude/
+.serena/
+.vscode/
+.idea/
+
+# OS / シェルのクラッシュダンプ
+*.stackdump
+.DS_Store
+Thumbs.db
+
+# ログ
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
