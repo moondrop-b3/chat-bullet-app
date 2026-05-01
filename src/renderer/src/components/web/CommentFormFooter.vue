@@ -37,6 +37,14 @@ function handleSend() {
   });
   text.value = "";
 }
+
+function handleKeydownEnter(e: KeyboardEvent) {
+  if (e.isComposing) {
+    return;
+  }
+  e.preventDefault();
+  handleSend();
+}
 </script>
 
 <template>
@@ -59,7 +67,7 @@ function handleSend() {
         maxlength="250"
         autocomplete="off"
         class="flex-1 min-w-0 rounded-md px-2.5 py-2 text-sm bg-cb-surface-2 border border-cb-border text-cb-text"
-        @keydown.enter.prevent="handleSend"
+        @keydown.enter="handleKeydownEnter"
         @keydown="emit('textKeydown', $event)"
       />
       <input
