@@ -22,7 +22,6 @@ function createAdminWindow(): BrowserWindow {
     autoHideMenuBar: true,
     webPreferences: {
       preload: join(__dirname, "../preload/index.js"),
-      sandbox: false,
     },
   });
 
@@ -62,7 +61,6 @@ function createOverlayWindow(): BrowserWindow {
     autoHideMenuBar: true,
     webPreferences: {
       preload: join(__dirname, "../preload/index.js"),
-      sandbox: false,
       backgroundThrottling: false,
     },
   });
