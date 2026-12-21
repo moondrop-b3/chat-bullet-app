@@ -35,8 +35,11 @@ function openChat(): void {
     </header>
 
     <div class="flex-1 overflow-y-auto p-5 space-y-5">
-      <ConnectionUrls v-if="urls.physical.length > 0 || urls.others.length > 0" :urls="urls" />
-      <BaseButton variant="outlined" block @click="openChat">コメント画面を開く</BaseButton>
+      <ConnectionUrls
+        v-if="urls.physical.length > 0 || urls.others.length > 0"
+        :urls="urls"
+        @open-chat="openChat"
+      />
       <BulletSettings v-model="config" @change="emit('save')" />
       <OverlaySettings />
     </div>
