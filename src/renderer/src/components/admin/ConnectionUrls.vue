@@ -26,11 +26,11 @@ async function copyUrl(url: string): Promise<void> {
   <section class="space-y-2">
     <div class="space-y-1">
       <div v-for="entry in urls.physical" :key="entry.url" class="flex items-center gap-2">
-        <span class="text-xs text-cb-admin-text-muted w-16 flex-shrink-0">{{ entry.label }}</span>
+        <span class="text-xs text-cb-admin-text-muted w-14 flex-shrink-0">{{ entry.label }}</span>
         <a
           :href="entry.url"
           target="_blank"
-          class="text-sm text-cb-admin-text hover:underline font-mono break-all"
+          class="text-[13px] text-cb-admin-text hover:underline font-mono break-all"
         >{{ entry.url }}</a>
         <button
           class="text-xs text-cb-admin-text-muted hover:text-cb-admin-text flex-shrink-0 border border-cb-admin-border rounded px-1.5 py-0.5"
@@ -50,11 +50,11 @@ async function copyUrl(url: string): Promise<void> {
         </button>
         <div v-if="showOthers" class="mt-1 space-y-1">
           <div v-for="entry in urls.others" :key="entry.url" class="flex items-center gap-2">
-            <span class="text-xs text-cb-admin-text-muted w-16 flex-shrink-0">{{ entry.label }}</span>
+            <span class="text-xs text-cb-admin-text-muted w-14 flex-shrink-0">{{ entry.label }}</span>
             <a
               :href="entry.url"
               target="_blank"
-              class="text-sm text-cb-admin-text-muted hover:underline font-mono break-all"
+              class="text-[13px] text-cb-admin-text-muted hover:underline font-mono break-all"
             >{{ entry.url }}</a>
             <button
               class="text-xs text-cb-admin-text-muted hover:text-cb-admin-text flex-shrink-0 border border-cb-admin-border rounded px-1.5 py-0.5"

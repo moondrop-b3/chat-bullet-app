@@ -20,6 +20,8 @@ export default defineConfig({
       host: true,
     },
     build: {
+      // CSP が data: のフォントを許可しないため、インライン化しない
+      assetsInlineLimit: 0,
       rollupOptions: {
         input: {
           admin: resolve("src/renderer/src/pages/admin/index.html"),

@@ -1,3 +1,6 @@
+@import "gen-interface-jp/400.css";
+@import "gen-interface-jp/700.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -72,8 +75,7 @@
 
 html {
   font-family:
-    Inter,
-    ui-sans-serif,
+    "Gen Interface JP",
     system-ui,
     -apple-system,
     BlinkMacSystemFont,
