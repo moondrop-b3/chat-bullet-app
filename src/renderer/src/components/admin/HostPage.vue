@@ -21,7 +21,7 @@ const config = defineModel<AppConfig>({ required: true });
     <header
       class="flex items-center gap-3 px-5 py-3 border-b border-cb-admin-border bg-cb-admin-surface flex-shrink-0"
     >
-      <h1 class="text-base font-bold text-cb-admin-text">Chat Bullet 管理画面</h1>
+      <h1 class="text-base font-bold text-cb-admin-text">Chat Bullet</h1>
       <div class="ml-auto">
         <BaseButton variant="outlined" color="danger" size="xs" @click="emit('stop')">
           配信を終了
@@ -29,7 +29,7 @@ const config = defineModel<AppConfig>({ required: true });
       </div>
     </header>
 
-    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
       <ConnectionUrls v-if="urls.physical.length > 0 || urls.others.length > 0" :urls="urls" />
       <BulletSettings v-model="config" @change="emit('save')" />
       <OverlaySettings />

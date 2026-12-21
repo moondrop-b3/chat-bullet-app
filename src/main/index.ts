@@ -18,7 +18,7 @@ function createAdminWindow(): BrowserWindow {
     width: 360,
     height: 590,
     show: false,
-    backgroundColor: "#ffffff",
+    backgroundColor: "#18181b",
     autoHideMenuBar: true,
     webPreferences: {
       preload: join(__dirname, "../preload/index.js"),

@@ -64,7 +64,7 @@ async function leaveClient(): Promise<void> {
 </script>
 
 <template>
-  <div class="h-screen bg-cb-admin-bg">
+  <div class="h-screen bg-cb-admin-bg accent-cb-admin-primary [color-scheme:dark]">
     <ModeSelector
       v-if="appMode === 'select'"
       :initial-port="config.httpPort"

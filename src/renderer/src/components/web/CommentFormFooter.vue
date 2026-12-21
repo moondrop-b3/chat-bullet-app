@@ -56,7 +56,7 @@ function handleKeydownEnter(e: KeyboardEvent) {
 
 <template>
   <footer
-    class="relative flex flex-col gap-2 p-3 bg-cb-surface border-t border-cb-surface-2 flex-shrink-0"
+    class="relative flex flex-col gap-2 p-3 bg-cb-surface flex-shrink-0"
   >
     <div
       v-if="newCount > 0"
@@ -70,34 +70,18 @@ function handleKeydownEnter(e: KeyboardEvent) {
       送信できませんでした。接続を確認して、もう一度送信してください。
     </p>
 
-    <div class="flex gap-1.5">
-      <input
-        v-model="text"
-        type="text"
-        placeholder="メッセージを入力"
-        maxlength="250"
-        autocomplete="off"
-        class="flex-1 min-w-0 rounded-md px-2.5 py-2 text-sm bg-cb-surface-2 border border-cb-border text-cb-text"
-        @keydown.enter="handleKeydownEnter"
-        @keydown="emit('textKeydown', $event)"
-      />
-      <input
-        v-model="color"
-        type="color"
-        title="文字色"
-        class="w-10 h-9 rounded-md cursor-pointer flex-shrink-0 bg-cb-surface-2 border border-cb-border p-0.5"
-      />
-      <button
-        type="button"
-        class="rounded-md px-3.5 py-2 text-sm font-bold flex-shrink-0 cursor-pointer text-cb-text-bright bg-cb-primary border-0"
-        @click="handleSend"
-      >
-        送信
-      </button>
-    </div>
+    <input
+      v-model="text"
+      type="text"
+      placeholder="メッセージを入力"
+      maxlength="250"
+      autocomplete="off"
+      class="w-full rounded-md px-2.5 py-2 text-sm bg-cb-surface border border-cb-border-strong text-cb-text focus:outline-none focus:border-cb-accent"
+      @keydown.enter="handleKeydownEnter"
+      @keydown="emit('textKeydown', $event)"
+    />
 
-    <div class="flex flex-wrap gap-2 items-center">
-      <span class="cb-label-muted text-xs">サイズ:</span>
+    <div class="flex gap-1 items-center">
       <BaseToggleButton
         v-for="opt in SIZES"
         :key="opt.value"
@@ -106,7 +90,7 @@ function handleKeydownEnter(e: KeyboardEvent) {
       >
         {{ opt.label }}
       </BaseToggleButton>
-      <span class="cb-label-muted text-xs ml-2">位置:</span>
+      <span class="w-1" />
       <BaseToggleButton
         v-for="opt in PINS"
         :key="String(opt.value)"
@@ -115,6 +99,19 @@ function handleKeydownEnter(e: KeyboardEvent) {
       >
         {{ opt.label }}
       </BaseToggleButton>
+      <input
+        v-model="color"
+        type="color"
+        title="文字色"
+        class="ml-1 w-7 h-6 rounded cursor-pointer bg-cb-surface-2 border border-cb-border p-0.5"
+      />
+      <button
+        type="button"
+        class="ml-auto rounded-md px-3.5 py-1.5 text-sm font-bold flex-shrink-0 cursor-pointer text-cb-text-bright bg-cb-primary border-0"
+        @click="handleSend"
+      >
+        送信
+      </button>
     </div>
 
     <slot />

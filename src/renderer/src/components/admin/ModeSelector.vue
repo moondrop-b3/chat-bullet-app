@@ -79,7 +79,7 @@ function onStartClient(): void {
       <!-- エラー表示 -->
       <div
         v-if="error"
-        class="px-3 py-2 rounded bg-cb-admin-danger-bg border border-cb-admin-danger-border text-sm text-cb-admin-danger-strong"
+        class="px-3 py-2 rounded bg-cb-admin-danger-bg border border-cb-admin-danger-border text-sm text-cb-admin-text"
       >
         {{ error }}
       </div>
@@ -105,7 +105,7 @@ function onStartClient(): void {
             min="1024"
             max="65535"
             :disabled="connecting"
-            class="flex-1 border border-cb-admin-border rounded px-3 py-2 text-sm text-cb-admin-text bg-white disabled:opacity-50"
+            class="flex-1 border border-cb-admin-border rounded px-3 py-2 text-sm text-cb-admin-text bg-cb-admin-surface-2 disabled:opacity-50"
           />
         </div>
         <BaseButton
@@ -128,7 +128,7 @@ function onStartClient(): void {
           type="text"
           placeholder="http://192.168.1.1:3001"
           :disabled="connecting"
-          class="w-full border border-cb-admin-border rounded px-3 py-2 text-sm text-cb-admin-text bg-white disabled:opacity-50"
+          class="w-full border border-cb-admin-border rounded px-3 py-2 text-sm text-cb-admin-text bg-cb-admin-surface-2 disabled:opacity-50"
           @keydown.enter="onStartClient"
         />
         <BaseButton

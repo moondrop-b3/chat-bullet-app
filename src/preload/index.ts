@@ -12,18 +12,6 @@ const api = {
   > => ipcRenderer.invoke(IPC_CHANNELS.OVERLAY_GET_DISPLAYS),
   setDisplay: (displayId: number): Promise<void> =>
     ipcRenderer.invoke(IPC_CHANNELS.OVERLAY_SET_DISPLAY, displayId),
-  getOverlayBounds: (): Promise<{
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-  } | null> => ipcRenderer.invoke(IPC_CHANNELS.OVERLAY_GET_BOUNDS),
-  setOverlayBounds: (bounds: {
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-  }): Promise<void> => ipcRenderer.invoke(IPC_CHANNELS.OVERLAY_SET_BOUNDS, bounds),
   resetOverlayBounds: (): Promise<void> => ipcRenderer.invoke(IPC_CHANNELS.OVERLAY_RESET_BOUNDS),
   toggleOverlayVisible: (): Promise<boolean> =>
     ipcRenderer.invoke(IPC_CHANNELS.OVERLAY_TOGGLE_VISIBLE),

@@ -63,36 +63,6 @@ export function registerIpcHandlers(getOverlayWindow: () => BrowserWindow | null
     }));
   });
 
-  ipcMain.handle(IPC_CHANNELS.OVERLAY_GET_BOUNDS, () => {
-    const win = getOverlayWindow();
-    if (!win) {
-      return null;
-    }
-    return win.getBounds();
-  });
-
-  ipcMain.handle(IPC_CHANNELS.OVERLAY_SET_BOUNDS, (_event, bounds: unknown) => {
-    if (typeof bounds !== "object" || bounds === null) {
-      return;
-    }
-    // IPC 引数は外部入力 (unknown) のため as を許容
-    const { x, y, width, height } = bounds as Record<string, unknown>;
-    if (
-      typeof x !== "number" ||
-      typeof y !== "number" ||
-      typeof width !== "number" ||
-      typeof height !== "number"
-    ) {
-      return;
-    }
-    getOverlayWindow()?.setBounds({
-      x: Math.round(x),
-      y: Math.round(y),
-      width: Math.round(width),
-      height: Math.round(height),
-    });
-  });
-
   ipcMain.handle(IPC_CHANNELS.OVERLAY_RESET_BOUNDS, () => {
     const win = getOverlayWindow();
     if (!win) {

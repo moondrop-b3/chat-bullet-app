@@ -18,15 +18,15 @@ const colorClass = computed(() => {
     if (props.color === "danger") {
       return "bg-cb-admin-danger text-white";
     }
-    return "bg-cb-admin-text-muted text-white";
+    return "bg-cb-admin-border-strong text-white";
   }
   if (props.color === "danger") {
-    return "bg-white border border-cb-admin-danger text-cb-admin-danger hover:bg-cb-admin-danger hover:text-white transition-colors";
+    return "border border-cb-admin-danger text-cb-admin-danger hover:bg-cb-admin-danger hover:text-white transition-colors";
   }
   if (props.color === "primary") {
-    return "bg-white border border-cb-admin-primary text-cb-admin-primary hover:bg-cb-admin-primary hover:text-white transition-colors";
+    return "border border-cb-admin-primary text-cb-admin-text hover:bg-cb-admin-primary hover:text-white transition-colors";
   }
-  return "bg-white border border-cb-admin-border text-cb-admin-text-muted hover:bg-cb-admin-border transition-colors";
+  return "bg-cb-admin-surface-2 border border-cb-admin-border text-cb-admin-text hover:bg-cb-admin-border transition-colors";
 });
 
 const classes = computed(() => [

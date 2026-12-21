@@ -4,8 +4,6 @@ export const IPC_CHANNELS = {
   APP_START_CLIENT: "app:start-client",
   APP_STOP_CLIENT: "app:stop-client",
   OVERLAY_GET_DISPLAYS: "overlay:get-displays",
-  OVERLAY_GET_BOUNDS: "overlay:get-bounds",
-  OVERLAY_SET_BOUNDS: "overlay:set-bounds",
   OVERLAY_RESET_BOUNDS: "overlay:reset-bounds",
   OVERLAY_SET_DISPLAY: "overlay:set-display",
   OVERLAY_TOGGLE_VISIBLE: "overlay:toggle-visible",

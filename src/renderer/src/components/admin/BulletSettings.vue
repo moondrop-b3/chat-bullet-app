@@ -9,11 +9,10 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <section class="space-y-3">
-    <h2 class="text-base font-semibold text-cb-admin-text">弾幕設定</h2>
-    <div class="space-y-2">
+  <section>
+    <div class="space-y-3">
       <label class="flex items-center gap-3">
-        <span class="w-36 text-sm text-cb-admin-text">流れる速さ: {{ config.durationSec }}</span>
+        <span class="w-36 text-sm text-cb-admin-text">表示時間: {{ config.durationSec }}秒</span>
         <input
           v-model.number="config.durationSec"
           type="range"
@@ -25,11 +24,11 @@ const emit = defineEmits<{
         />
       </label>
       <label class="flex items-center gap-3">
-        <span class="w-36 text-sm text-cb-admin-text">フォントサイズ: {{ config.fontSize }}px</span>
+        <span class="w-36 text-sm text-cb-admin-text">文字サイズ: {{ config.fontSize }}px</span>
         <input
           v-model.number="config.fontSize"
           type="range"
-          min="36"
+          min="24"
           max="96"
           class="flex-1"
           @change="emit('change')"
@@ -42,7 +41,7 @@ const emit = defineEmits<{
           class="w-4 h-4"
           @change="emit('change')"
         />
-        <span class="text-sm text-cb-admin-text">文字色を強制</span>
+        <span class="text-sm text-cb-admin-text">文字色を固定</span>
         <input
           v-model="config.forcedColor"
           type="color"

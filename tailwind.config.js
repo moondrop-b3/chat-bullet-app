@@ -21,7 +21,7 @@ module.exports = {
         "cb-accent": "var(--color-accent)",
         "cb-highlight": "var(--color-highlight)",
         "cb-warning": "var(--color-warning)",
-        /* ── ライト系（admin 用） ────────────────────────── */
+        /* ── 管理画面（admin 用） ────────────────────────── */
         "cb-admin-bg": "var(--color-admin-bg)",
         "cb-admin-surface": "var(--color-admin-surface)",
         "cb-admin-surface-2": "var(--color-admin-surface-2)",

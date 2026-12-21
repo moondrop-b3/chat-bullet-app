@@ -5,12 +5,13 @@ import { WS_URL } from "./config";
 import { useCommentLog } from "@renderer/composables/useCommentLog";
 import { useCommentForm } from "@renderer/composables/useCommentForm";
 import { getComments } from "@renderer/api/client";
+import { formatDate, isSameDay } from "@renderer/utils/commentDate";
+import { getNameColor } from "@renderer/utils/nameColor";
 import CommentFormFooter from "@renderer/components/web/CommentFormFooter.vue";
 import RapidPanel from "@renderer/components/web/RapidPanel.vue";
 
 const logAreaEl = useTemplateRef<HTMLElement>("logAreaEl");
-const { comments, newCount, formatTime, scrollToBottom, onScroll, appendComment } =
-  useCommentLog(logAreaEl);
+const { comments, newCount, scrollToBottom, onScroll, appendComment } = useCommentLog(logAreaEl);
 const { author, hasSendError, sendComment } = useCommentForm();
 const { onMessage, setTarget, disconnect } = useWebSocket();
 onUnmounted(disconnect);
@@ -19,6 +20,12 @@ const hasAuthor = computed(() => (author.value ?? "").trim().length > 0);
 
 const authorInput = ref(author.value ?? "");
 const isEditing = ref(false);
+
+function isFirstOfDay(index: number): boolean {
+  return (
+    index === 0 || !isSameDay(comments.value[index - 1].createdAt, comments.value[index].createdAt)
+  );
+}
 
 function confirmAuthor() {
   const trimmed = authorInput.value.trim();
@@ -130,23 +137,23 @@ onMounted(async () => {
 
     <div
       ref="logAreaEl"
-      class="flex-1 min-h-0 overflow-y-auto p-3 flex flex-col gap-1.5"
+      class="flex-1 min-h-0 overflow-y-auto py-2"
       @scroll="onScroll"
     >
-      <div
-        v-for="comment in comments"
-        :key="comment.id"
-        class="cb-comment-item rounded-md px-2.5 py-1.5 text-xs break-all"
-      >
-        <span class="cb-comment-time tabular-nums mr-1">{{ formatTime(comment.createdAt) }}</span>
-        <span
-          class="font-bold"
-          :style="{ color: comment.color || 'var(--color-primary)' }"
-          :title="comment.author"
-          >{{ comment.author }}</span
+      <template v-for="(comment, index) in comments" :key="comment.id">
+        <div
+          v-if="isFirstOfDay(index)"
+          class="mx-4 my-2 border-t border-cb-border pt-2 text-center text-xs text-cb-text-muted first:mt-0 first:border-t-0 first:pt-0"
         >
-        <span class="cb-comment-text">: {{ comment.text }}</span>
-      </div>
+          {{ formatDate(comment.createdAt) }}
+        </div>
+        <div class="px-4 py-1 text-sm leading-5 [overflow-wrap:anywhere] hover:bg-cb-surface-2">
+          <span class="font-bold" :style="{ color: getNameColor(comment.author) }">{{
+            comment.author
+          }}</span>
+          <span>: {{ comment.text }}</span>
+        </div>
+      </template>
     </div>
 
     <RapidPanel @send="sendComment" />

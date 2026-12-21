@@ -6,13 +6,6 @@ export function useCommentLog(logAreaEl: Ref<HTMLElement | null>) {
   const comments = ref<Comment[]>([]);
   const newCount = ref(0);
 
-  function formatTime(ts: number) {
-    const date = new Date(ts);
-    return (
-      String(date.getHours()).padStart(2, "0") + ":" + String(date.getMinutes()).padStart(2, "0")
-    );
-  }
-
   const BOTTOM_THRESHOLD_PX = 4;
 
   function isAtBottom() {
@@ -47,5 +40,5 @@ export function useCommentLog(logAreaEl: Ref<HTMLElement | null>) {
     }
   }
 
-  return { comments, newCount, formatTime, scrollToBottom, onScroll, appendComment };
+  return { comments, newCount, scrollToBottom, onScroll, appendComment };
 }
