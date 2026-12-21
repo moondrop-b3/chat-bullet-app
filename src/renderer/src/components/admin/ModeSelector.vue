@@ -71,48 +71,47 @@ function onStartClient(): void {
 </script>
 
 <template>
-  <div class="absolute inset-0 z-50 flex items-center justify-center bg-cb-admin-bg">
-    <div class="w-full px-6 space-y-5">
-      <h1 class="text-xl font-bold text-center text-cb-admin-text">Chat Bullet</h1>
-      <p class="text-sm text-cb-admin-text-muted text-center">起動モードを選択してください</p>
+  <div class="relative flex flex-col items-center justify-center h-screen">
+    <!-- 接続中オーバーレイ -->
+    <div
+      v-if="connecting"
+      class="absolute inset-0 flex flex-col items-center justify-center bg-cb-admin-bg/80 z-10 gap-3"
+    >
+      <div
+        class="w-8 h-8 rounded-full border-2 border-cb-admin-primary border-t-transparent animate-spin"
+      />
+      <p class="text-sm text-cb-admin-text">接続を確認しています...</p>
+    </div>
 
-      <!-- エラー表示 -->
+    <div class="w-full px-5 space-y-4 text-xs text-cb-admin-text">
+      <h1 class="text-lg font-bold text-center">Chat Bullet</h1>
+
       <div
         v-if="error"
-        class="px-3 py-2 rounded bg-cb-admin-danger-bg border border-cb-admin-danger-border text-sm text-cb-admin-text"
+        class="px-3 py-2 rounded bg-cb-admin-danger-bg border border-cb-admin-danger-border"
       >
         {{ error }}
       </div>
 
-      <!-- 接続中オーバーレイ -->
-      <div
-        v-if="connecting"
-        class="absolute inset-0 flex flex-col items-center justify-center bg-cb-admin-bg/80 z-10 gap-3"
-      >
-        <div
-          class="w-8 h-8 rounded-full border-2 border-cb-admin-primary border-t-transparent animate-spin"
-        />
-        <p class="text-sm text-cb-admin-text">接続を確認しています...</p>
-      </div>
-
       <!-- Host -->
       <div class="space-y-2">
-        <div class="flex items-center gap-2">
-          <span class="text-sm text-cb-admin-text">ポート</span>
+        <label class="flex items-center gap-3">
+          <span class="shrink-0">ポート</span>
           <input
             v-model.number="hostPort"
             type="number"
             min="1024"
             max="65535"
             :disabled="connecting"
-            class="flex-1 border border-cb-admin-border rounded px-3 py-2 text-sm text-cb-admin-text bg-cb-admin-surface-2 disabled:opacity-50"
+            class="flex-1 min-w-0 border border-cb-admin-border rounded px-2 py-1.5 bg-cb-admin-surface-2 disabled:opacity-50"
+            @keydown.enter="onStartHost"
           />
-        </div>
+        </label>
         <BaseButton
           variant="tonal"
           color="primary"
           block
-          class="py-3 font-semibold"
+          class="h-11"
           :disabled="connecting"
           @click="onStartHost"
         >
@@ -122,24 +121,22 @@ function onStartClient(): void {
 
       <!-- Guest -->
       <div class="space-y-2 border-t border-cb-admin-border pt-4">
-        <p class="text-sm font-medium text-cb-admin-text">ゲストとして参加</p>
         <input
           v-model="guestUrl"
           type="text"
           placeholder="http://192.168.1.1:3001"
           :disabled="connecting"
-          class="w-full border border-cb-admin-border rounded px-3 py-2 text-sm text-cb-admin-text bg-cb-admin-surface-2 disabled:opacity-50"
+          class="w-full border border-cb-admin-border rounded px-2 py-1.5 bg-cb-admin-surface-2 disabled:opacity-50"
           @keydown.enter="onStartClient"
         />
         <BaseButton
-          variant="tonal"
-          color="secondary"
+          variant="outlined"
+          size="xs"
           block
-          class="py-2"
           :disabled="connecting || !guestValid()"
           @click="onStartClient"
         >
-          参加
+          ゲストとして参加
         </BaseButton>
       </div>
     </div>

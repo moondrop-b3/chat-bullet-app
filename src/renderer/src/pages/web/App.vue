@@ -126,10 +126,22 @@ onMounted(async () => {
           <span class="text-sm text-cb-text-bright">{{ author }}</span>
           <button
             type="button"
-            class="bg-transparent border-0 cursor-pointer text-xs text-cb-text-muted hover:text-cb-text px-1"
+            aria-label="名前を変更"
+            class="bg-transparent border-0 cursor-pointer text-cb-text-muted hover:text-cb-text p-1"
             @click="startEdit"
           >
-            ✎
+            <svg
+              class="w-3.5 h-3.5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4" />
+            </svg>
           </button>
         </template>
       </div>

@@ -16,7 +16,7 @@ let overlayWindow: BrowserWindow | null = null;
 function createAdminWindow(): BrowserWindow {
   const adminWindow = new BrowserWindow({
     width: 360,
-    height: 590,
+    height: 440,
     show: false,
     backgroundColor: "#18181b",
     autoHideMenuBar: true,
