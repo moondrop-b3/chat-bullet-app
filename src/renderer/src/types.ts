@@ -57,7 +57,8 @@ export type WindowApi = {
   }>;
   stopHost: () => Promise<void>;
   startClient: (data: { hostIp: string; hostPort: number }) => Promise<void>;
-  onWsTarget: (cb: (url: string) => void) => void;
+  stopClient: () => Promise<void>;
+  onWsTarget: (cb: (url: string | null) => void) => void;
   onOverlayEditMode: (cb: (value: boolean) => void) => void;
 };
 

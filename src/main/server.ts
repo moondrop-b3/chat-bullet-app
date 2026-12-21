@@ -26,7 +26,6 @@ export function startHttpServer(options: StartHttpServerOptions): Promise<void> 
   const { port, devRendererPort } = options;
   const expressApp = express();
   server = createServer(expressApp);
-  createWebSocketServer(server);
 
   expressApp.use(express.json({ limit: "10kb" }));
   registerCommentRoutes(expressApp);
@@ -37,10 +36,11 @@ export function startHttpServer(options: StartHttpServerOptions): Promise<void> 
   return new Promise((resolve, reject) => {
     server!.once("error", (err: NodeJS.ErrnoException) => {
       server = null;
-      closeWebSocketServer();
       reject(err);
     });
     server!.listen(port, "0.0.0.0", () => {
+      // listen 前に作ると、起動失敗のエラーが ws 側で未処理例外になる
+      createWebSocketServer(server!);
       const GREEN = "\x1b[32m";
       const CYAN = "\x1b[36m";
       const DIM = "\x1b[2m";
@@ -70,5 +70,6 @@ export function stopHttpServer(): void {
   }
   closeWebSocketServer();
   server.close();
+  server.closeAllConnections();
   server = null;
 }

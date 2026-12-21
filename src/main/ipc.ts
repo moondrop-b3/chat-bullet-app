@@ -51,6 +51,10 @@ export function registerIpcHandlers(getOverlayWindow: () => BrowserWindow | null
     getOverlayWindow()?.webContents.send("ws-target", `ws://${hostIp.trim()}:${port}`);
   });
 
+  ipcMain.handle(IPC_CHANNELS.APP_STOP_CLIENT, () => {
+    getOverlayWindow()?.webContents.send("ws-target", null);
+  });
+
   ipcMain.handle(IPC_CHANNELS.OVERLAY_GET_DISPLAYS, () => {
     return screen.getAllDisplays().map((display) => ({
       id: display.id,

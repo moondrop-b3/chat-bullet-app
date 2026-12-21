@@ -26,9 +26,13 @@ export function useWebSocket() {
     }
     ws = new WebSocket(wsTarget);
 
+    ws.addEventListener("open", () => {
+      retryDeadline = null;
+    });
+
     ws.addEventListener("close", () => {
       ws = null;
-      if (isDestroyed) {
+      if (isDestroyed || !wsTarget) {
         return;
       }
       if (retryDeadline !== null && Date.now() > retryDeadline) {
@@ -79,6 +83,17 @@ export function useWebSocket() {
     }
   }
 
+  function clearTarget(): void {
+    wsTarget = "";
+    retryDeadline = null;
+    forceReconnect = false;
+    if (reconnectTimer !== null) {
+      clearTimeout(reconnectTimer);
+      reconnectTimer = null;
+    }
+    ws?.close();
+  }
+
   function onMessage(handler: MessageHandler): void {
     handlers.add(handler);
   }
@@ -93,5 +108,5 @@ export function useWebSocket() {
     ws = null;
   }
 
-  return { setTarget, onMessage, disconnect };
+  return { setTarget, clearTarget, onMessage, disconnect };
 }

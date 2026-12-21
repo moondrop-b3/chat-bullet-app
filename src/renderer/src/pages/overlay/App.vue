@@ -10,7 +10,7 @@ const pinnedTopEl = useTemplateRef<HTMLElement>("pinnedTopEl");
 const pinnedBottomEl = useTemplateRef<HTMLElement>("pinnedBottomEl");
 
 const { config, load: loadConfig, subscribeRemote } = useAppConfig();
-const { setTarget, onMessage, disconnect } = useWebSocket();
+const { setTarget, clearTarget, onMessage, disconnect } = useWebSocket();
 const { addComment, destroy } = useBullets(
   overlayEl,
   pinnedTopEl,
@@ -31,6 +31,10 @@ onMounted(async () => {
   subscribeRemote();
   setTarget(`ws://127.0.0.1:${config.value.httpPort}`);
   window.api.onWsTarget((url) => {
+    if (url === null) {
+      clearTarget();
+      return;
+    }
     setTarget(url, { retry: true });
   });
   window.api.onOverlayEditMode((enabled) => {

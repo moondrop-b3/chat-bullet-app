@@ -45,8 +45,9 @@ const api = {
   stopHost: (): Promise<void> => ipcRenderer.invoke(IPC_CHANNELS.APP_STOP_HOST),
   startClient: (data: { hostIp: string; hostPort: number }): Promise<void> =>
     ipcRenderer.invoke(IPC_CHANNELS.APP_START_CLIENT, data),
-  onWsTarget: (cb: (url: string) => void): void => {
-    ipcRenderer.on("ws-target", (_e, url) => cb(url as string));
+  stopClient: (): Promise<void> => ipcRenderer.invoke(IPC_CHANNELS.APP_STOP_CLIENT),
+  onWsTarget: (cb: (url: string | null) => void): void => {
+    ipcRenderer.on("ws-target", (_e, url) => cb(url as string | null));
   },
   onOverlayEditMode: (cb: (value: boolean) => void): void => {
     ipcRenderer.on("overlay-edit-mode", (_e, value) => cb(value as boolean));

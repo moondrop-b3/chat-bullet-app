@@ -56,7 +56,8 @@ async function startClient(data: { hostIp: string; hostPort: number }): Promise<
   }
 }
 
-function leaveClient(): void {
+async function leaveClient(): Promise<void> {
+  await window.api.stopClient();
   appMode.value = "select";
   modeError.value = null;
 }

@@ -16,26 +16,33 @@ if (color.value === null) {
   color.value = DEFAULT_COLOR;
 }
 
-defineProps<{ newCount: number }>();
+const props = defineProps<{
+  newCount: number;
+  hasSendError: boolean;
+  sendComment: (params: Omit<PostCommentParams, "author">) => Promise<boolean>;
+}>();
 
 const emit = defineEmits<{
-  send: [params: Omit<PostCommentParams, "author">];
   scrollToBottom: [];
   textKeydown: [e: KeyboardEvent];
 }>();
 
-function handleSend() {
+async function handleSend(): Promise<void> {
   const trimmedText = text.value.trim();
   if (!trimmedText) {
     return;
   }
-  emit("send", {
+  text.value = "";
+  const isSent = await props.sendComment({
     text: trimmedText,
     color: color.value ?? "#ffffff",
     size: size.value,
     pinPosition: pinPosition.value,
   });
-  text.value = "";
+  if (!isSent) {
+    // 送信中に入力された続きも残す
+    text.value = trimmedText + text.value;
+  }
 }
 
 function handleKeydownEnter(e: KeyboardEvent) {
@@ -58,6 +65,10 @@ function handleKeydownEnter(e: KeyboardEvent) {
     >
       ↓ {{ newCount }}件の新着
     </div>
+
+    <p v-if="hasSendError" role="alert" class="text-xs text-cb-text-bright">
+      送信できませんでした。接続を確認して、もう一度送信してください。
+    </p>
 
     <div class="flex gap-1.5">
       <input

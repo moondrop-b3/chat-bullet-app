@@ -1,25 +1,27 @@
+import { ref } from "vue";
 import { useLocalStorage } from "@renderer/composables/useLocalStorage";
-import { postComment, XSS_ERROR } from "@renderer/api/client";
+import { postComment } from "@renderer/api/client";
 import type { PostCommentParams } from "@renderer/api/client";
 
 export function useCommentForm() {
   const author = useLocalStorage("chatbullet_author");
+  const hasSendError = ref(false);
 
-  async function sendComment(params: Omit<PostCommentParams, "author">): Promise<void> {
+  async function sendComment(params: Omit<PostCommentParams, "author">): Promise<boolean> {
     const authorValue = (author.value ?? "").trim();
     if (!authorValue) {
-      return;
+      return false;
     }
     try {
       await postComment({ ...params, author: authorValue });
+      hasSendError.value = false;
+      return true;
     } catch (err) {
-      if (err instanceof Error && err.message === XSS_ERROR) {
-        window.location.href = "/xss";
-        return;
-      }
       console.error("Comment send failed:", err);
+      hasSendError.value = true;
+      return false;
     }
   }
 
-  return { author, sendComment };
+  return { author, hasSendError, sendComment };
 }

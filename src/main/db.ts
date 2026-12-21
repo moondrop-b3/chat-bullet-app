@@ -57,7 +57,8 @@ const stmtInsert = db.prepare<[string, string, string | null, string | null, str
 `);
 
 const stmtAll = db.prepare<[], CommentRow>(`
-  SELECT * FROM comments ORDER BY created_at DESC LIMIT 100
+  SELECT * FROM (SELECT * FROM comments ORDER BY created_at DESC, id DESC LIMIT 100)
+  ORDER BY created_at ASC, id ASC
 `);
 
 export function insertComment(

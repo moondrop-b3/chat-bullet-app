@@ -26,6 +26,10 @@ export function closeWebSocketServer(): void {
   if (wss === null) {
     return;
   }
+  // close() は接続済みクライアントを切断しないため、明示的に切る
+  for (const client of wss.clients) {
+    client.terminate();
+  }
   wss.close();
   wss = null;
 }

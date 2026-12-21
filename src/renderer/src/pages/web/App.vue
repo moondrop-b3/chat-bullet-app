@@ -11,7 +11,7 @@ import RapidPanel from "@renderer/components/web/RapidPanel.vue";
 const logAreaEl = useTemplateRef<HTMLElement>("logAreaEl");
 const { comments, newCount, formatTime, scrollToBottom, onScroll, appendComment } =
   useCommentLog(logAreaEl);
-const { author, sendComment } = useCommentForm();
+const { author, hasSendError, sendComment } = useCommentForm();
 const { onMessage, setTarget, disconnect } = useWebSocket();
 onUnmounted(disconnect);
 
@@ -153,7 +153,8 @@ onMounted(async () => {
 
     <CommentFormFooter
       :new-count="newCount"
-      @send="sendComment"
+      :has-send-error="hasSendError"
+      :send-comment="sendComment"
       @scroll-to-bottom="scrollToBottom"
     />
   </div>

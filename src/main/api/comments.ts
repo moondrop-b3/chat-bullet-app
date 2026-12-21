@@ -6,19 +6,6 @@ const MAX_AUTHOR_LENGTH = 25;
 const MAX_TEXT_LENGTH = 250;
 const MAX_COLOR_LENGTH = 20;
 
-const XSS_SQLI_PATTERN =
-  /<[a-z]/i.source +
-  "|on\\w+\\s*=" +
-  "|javascript:" +
-  "|'\\s*(or|and)\\s+" +
-  "|--\\s*$" +
-  "|;\\s*(drop|select|insert|update|delete|union)\\b";
-const XSS_SQLI_RE = new RegExp(XSS_SQLI_PATTERN, "i");
-
-function looksLikeAttack(str: string): boolean {
-  return XSS_SQLI_RE.test(str);
-}
-
 export function registerCommentRoutes(app: Express): void {
   app.get("/api/comments", (_req, res) => {
     res.json(getRecentComments().map(mapComment));
@@ -33,10 +20,6 @@ export function registerCommentRoutes(app: Express): void {
     }
     if (typeof text !== "string" || text.trim() === "") {
       res.status(400).json({ error: "text is required" });
-      return;
-    }
-    if (looksLikeAttack(author) || looksLikeAttack(text)) {
-      res.status(400).json({ error: "invalid input", xss: true });
       return;
     }
 
