@@ -81,29 +81,40 @@ function handleKeydownEnter(e: KeyboardEvent) {
       @keydown="emit('textKeydown', $event)"
     />
 
-    <div class="flex gap-1 items-center">
-      <BaseToggleButton
-        v-for="opt in SIZES"
-        :key="opt.value"
-        :active="size === opt.value"
-        @click="size = opt.value"
+    <div class="flex gap-2 items-center">
+      <div
+        role="group"
+        aria-label="サイズ"
+        class="flex gap-px overflow-hidden rounded border border-cb-border bg-cb-border [&>button]:rounded-none [&>button]:border-0"
       >
-        {{ opt.label }}
-      </BaseToggleButton>
-      <span class="w-1" />
-      <BaseToggleButton
-        v-for="opt in PINS"
-        :key="String(opt.value)"
-        :active="pinPosition === opt.value"
-        @click="pinPosition = opt.value"
+        <BaseToggleButton
+          v-for="opt in SIZES"
+          :key="opt.value"
+          :active="size === opt.value"
+          @click="size = opt.value"
+        >
+          {{ opt.label }}
+        </BaseToggleButton>
+      </div>
+      <div
+        role="group"
+        aria-label="位置"
+        class="flex gap-px overflow-hidden rounded border border-cb-border bg-cb-border [&>button]:rounded-none [&>button]:border-0"
       >
-        {{ opt.label }}
-      </BaseToggleButton>
+        <BaseToggleButton
+          v-for="opt in PINS"
+          :key="String(opt.value)"
+          :active="pinPosition === opt.value"
+          @click="pinPosition = opt.value"
+        >
+          {{ opt.label }}
+        </BaseToggleButton>
+      </div>
       <input
         v-model="color"
         type="color"
         title="文字色"
-        class="ml-1 w-7 h-6 rounded cursor-pointer bg-cb-surface-2 border border-cb-border p-0.5"
+        class="w-7 h-6 rounded cursor-pointer bg-cb-surface-2 border border-cb-border p-0.5"
       />
       <button
         type="button"
