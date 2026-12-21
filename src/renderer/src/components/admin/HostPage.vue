@@ -5,7 +5,8 @@ import OverlaySettings from "./OverlaySettings.vue";
 import BaseButton from "./BaseButton.vue";
 import type { AppConfig } from "@renderer/types";
 
-defineProps<{
+const props = defineProps<{
+  localUrl: string;
   urls: {
     physical: Array<{ url: string; label: string }>;
     others: Array<{ url: string; label: string }>;
@@ -14,6 +15,10 @@ defineProps<{
 
 const emit = defineEmits<{ stop: []; save: [] }>();
 const config = defineModel<AppConfig>({ required: true });
+
+function openChat(): void {
+  window.open(props.localUrl, "chat-bullet-chat");
+}
 </script>
 
 <template>
@@ -31,6 +36,7 @@ const config = defineModel<AppConfig>({ required: true });
 
     <div class="flex-1 overflow-y-auto p-5 space-y-5">
       <ConnectionUrls v-if="urls.physical.length > 0 || urls.others.length > 0" :urls="urls" />
+      <BaseButton variant="outlined" block @click="openChat">コメント画面を開く</BaseButton>
       <BulletSettings v-model="config" @change="emit('save')" />
       <OverlaySettings />
     </div>

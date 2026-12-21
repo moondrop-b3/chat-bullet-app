@@ -13,6 +13,7 @@ const serverUrls = ref<{
   physical: Array<{ url: string; label: string }>;
   others: Array<{ url: string; label: string }>;
 }>({ physical: [], others: [] });
+const localUrl = ref("");
 const isConnecting = ref(false);
 const modeError = ref<string | null>(null);
 
@@ -28,6 +29,7 @@ async function startHost(data: { port: number }): Promise<void> {
   modeError.value = null;
   try {
     serverUrls.value = await window.api.startHost(data.port);
+    localUrl.value = `http://127.0.0.1:${data.port}`;
     appMode.value = "host";
   } catch (err) {
     modeError.value = err instanceof Error ? err.message : "サーバー起動に失敗しました";
@@ -77,6 +79,7 @@ async function leaveClient(): Promise<void> {
       v-else-if="appMode === 'host'"
       v-model="config"
       :urls="serverUrls"
+      :local-url="localUrl"
       @stop="stopHost"
       @save="saveConfig"
     />

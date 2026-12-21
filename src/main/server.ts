@@ -12,10 +12,15 @@ type StartHttpServerOptions = {
 };
 
 let server: Server | null = null;
+let localOrigin: string | null = null;
 let serverUrls: ServerUrls = { physical: [], others: [] };
 
 export function getServerUrls(): ServerUrls {
   return serverUrls;
+}
+
+export function isLocalServerUrl(url: string): boolean {
+  return localOrigin !== null && new URL(url).origin === localOrigin;
 }
 
 export function startHttpServer(options: StartHttpServerOptions): Promise<void> {
@@ -41,6 +46,7 @@ export function startHttpServer(options: StartHttpServerOptions): Promise<void> 
     server!.listen(port, "0.0.0.0", () => {
       // listen 前に作ると、起動失敗のエラーが ws 側で未処理例外になる
       createWebSocketServer(server!);
+      localOrigin = `http://127.0.0.1:${port}`;
       const GREEN = "\x1b[32m";
       const CYAN = "\x1b[36m";
       const DIM = "\x1b[2m";
@@ -72,4 +78,5 @@ export function stopHttpServer(): void {
   server.close();
   server.closeAllConnections();
   server = null;
+  localOrigin = null;
 }

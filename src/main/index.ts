@@ -2,7 +2,7 @@ import { app, shell, BrowserWindow, screen } from "electron";
 import { join } from "path";
 import { electronApp, optimizer, is } from "@electron-toolkit/utils";
 import { registerIpcHandlers } from "./ipc";
-import { stopHttpServer } from "./server";
+import { isLocalServerUrl, stopHttpServer } from "./server";
 
 // Chromium GPUスタックが環境によって不安定になるため、回避策として無効化
 // 再発防止のため恒久対応（必要ならプロダクションで設定化も可）
@@ -31,6 +31,19 @@ function createAdminWindow(): BrowserWindow {
   });
 
   adminWindow.webContents.setWindowOpenHandler((details) => {
+    if (isLocalServerUrl(details.url)) {
+      return {
+        action: "allow",
+        overrideBrowserWindowOptions: {
+          width: 375,
+          height: 590,
+          autoHideMenuBar: true,
+          backgroundColor: "#18181b",
+          // 管理画面の preload（window.api）を引き継がせない
+          webPreferences: { preload: undefined },
+        },
+      };
+    }
     shell.openExternal(details.url);
     return { action: "deny" };
   });
