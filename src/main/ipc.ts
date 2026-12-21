@@ -2,7 +2,12 @@ import { ipcMain, screen, BrowserWindow } from "electron";
 import { getServerUrls, startHttpServer, stopHttpServer } from "./server";
 import { IPC_CHANNELS } from "../shared/ipcChannels";
 import { type AppConfig, isAppConfig } from "../shared/appConfig";
-import { toggleOverlayEditMode, endOverlayEditMode, resetEditModeState } from "./overlayState";
+import {
+  toggleOverlayEditMode,
+  endOverlayEditMode,
+  resetEditModeState,
+  resetOverlay,
+} from "./overlayState";
 
 const DEFAULT_HTTP_PORT = 3001;
 const MIN_PORT = 1024;
@@ -12,6 +17,15 @@ const DEFAULT_VITE_PORT = 5173;
 let configCache: AppConfig | null = null;
 
 export function registerIpcHandlers(getOverlayWindow: () => BrowserWindow | null): void {
+  function startOverlay(wsUrl: string): void {
+    const win = getOverlayWindow();
+    if (!win) {
+      return;
+    }
+    resetOverlay(win);
+    win.webContents.send("ws-target", wsUrl);
+  }
+
   ipcMain.handle(IPC_CHANNELS.APP_START_HOST, async (_event, port: unknown) => {
     const resolvedPort =
       typeof port === "number" && port >= MIN_PORT && port <= MAX_PORT ? port : DEFAULT_HTTP_PORT;
@@ -30,7 +44,7 @@ export function registerIpcHandlers(getOverlayWindow: () => BrowserWindow | null
           : (nodeErr.message ?? "サーバー起動に失敗しました");
       throw new Error(msg);
     }
-    getOverlayWindow()?.webContents.send("ws-target", `ws://127.0.0.1:${resolvedPort}`);
+    startOverlay(`ws://127.0.0.1:${resolvedPort}`);
     return getServerUrls();
   });
 
@@ -48,7 +62,7 @@ export function registerIpcHandlers(getOverlayWindow: () => BrowserWindow | null
       return;
     }
     const port = typeof hostPort === "number" ? hostPort : DEFAULT_HTTP_PORT;
-    getOverlayWindow()?.webContents.send("ws-target", `ws://${hostIp.trim()}:${port}`);
+    startOverlay(`ws://${hostIp.trim()}:${port}`);
   });
 
   ipcMain.handle(IPC_CHANNELS.APP_STOP_CLIENT, () => {

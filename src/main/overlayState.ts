@@ -1,4 +1,4 @@
-import { BrowserWindow } from "electron";
+import { BrowserWindow, screen } from "electron";
 
 type Bounds = { x: number; y: number; width: number; height: number };
 
@@ -36,6 +36,12 @@ export function endOverlayEditMode(overlayWin: BrowserWindow, confirm: boolean):
   BrowserWindow.getAllWindows().forEach((win) => {
     win.webContents.send("overlay-edit-mode", false);
   });
+}
+
+export function resetOverlay(overlayWin: BrowserWindow): void {
+  endOverlayEditMode(overlayWin, true);
+  overlayWin.setBounds(screen.getPrimaryDisplay().bounds);
+  overlayWin.showInactive();
 }
 
 export function resetEditModeState(): void {
