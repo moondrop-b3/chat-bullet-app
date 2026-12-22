@@ -40,5 +40,10 @@ export function useCommentLog(logAreaEl: Ref<HTMLElement | null>) {
     }
   }
 
-  return { comments, newCount, scrollToBottom, onScroll, appendComment };
+  function clearComments() {
+    comments.value = [];
+    newCount.value = 0;
+  }
+
+  return { comments, newCount, scrollToBottom, onScroll, appendComment, clearComments };
 }

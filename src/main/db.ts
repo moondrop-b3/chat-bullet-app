@@ -77,6 +77,10 @@ export function getRecentComments(): CommentRow[] {
   return stmtAll.all();
 }
 
+export function deleteAllComments(): void {
+  db.exec(`DELETE FROM comments`);
+}
+
 export function mapComment(row: CommentRow) {
   return {
     id: row.id,

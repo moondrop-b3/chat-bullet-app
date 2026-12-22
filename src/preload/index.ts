@@ -34,6 +34,7 @@ const api = {
   startClient: (data: { hostIp: string; hostPort: number }): Promise<void> =>
     ipcRenderer.invoke(IPC_CHANNELS.APP_START_CLIENT, data),
   stopClient: (): Promise<void> => ipcRenderer.invoke(IPC_CHANNELS.APP_STOP_CLIENT),
+  clearComments: (): Promise<void> => ipcRenderer.invoke(IPC_CHANNELS.COMMENTS_CLEAR),
   onWsTarget: (cb: (url: string | null) => void): void => {
     ipcRenderer.on("ws-target", (_e, url) => cb(url as string | null));
   },

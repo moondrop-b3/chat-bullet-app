@@ -20,7 +20,7 @@ const config = defineModel<AppConfig>({ required: true });
       </div>
     </header>
 
-    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+    <div class="flex-1 overflow-y-auto [scrollbar-width:none] p-5 space-y-5">
       <BulletSettings v-model="config" @change="emit('save')" />
       <OverlaySettings />
     </div>

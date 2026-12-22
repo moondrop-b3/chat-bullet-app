@@ -3,6 +3,7 @@ export const IPC_CHANNELS = {
   APP_STOP_HOST: "app:stop-host",
   APP_START_CLIENT: "app:start-client",
   APP_STOP_CLIENT: "app:stop-client",
+  COMMENTS_CLEAR: "comments:clear",
   OVERLAY_GET_DISPLAYS: "overlay:get-displays",
   OVERLAY_RESET_BOUNDS: "overlay:reset-bounds",
   OVERLAY_SET_DISPLAY: "overlay:set-display",

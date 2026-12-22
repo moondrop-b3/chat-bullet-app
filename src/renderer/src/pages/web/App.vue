@@ -11,7 +11,8 @@ import CommentFormFooter from "@renderer/components/web/CommentFormFooter.vue";
 import RapidPanel from "@renderer/components/web/RapidPanel.vue";
 
 const logAreaEl = useTemplateRef<HTMLElement>("logAreaEl");
-const { comments, newCount, scrollToBottom, onScroll, appendComment } = useCommentLog(logAreaEl);
+const { comments, newCount, scrollToBottom, onScroll, appendComment, clearComments } =
+  useCommentLog(logAreaEl);
 const { author, hasSendError, sendComment } = useCommentForm();
 const { onMessage, setTarget, disconnect } = useWebSocket();
 onUnmounted(disconnect);
@@ -44,6 +45,9 @@ function startEdit() {
 onMessage((msg) => {
   if (msg.type === "bullet") {
     appendComment(msg.comment);
+  }
+  if (msg.type === "clear") {
+    clearComments();
   }
 });
 

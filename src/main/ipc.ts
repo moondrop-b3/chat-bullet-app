@@ -1,5 +1,7 @@
 import { ipcMain, screen, BrowserWindow } from "electron";
+import { deleteAllComments } from "./db";
 import { getServerUrls, startHttpServer, stopHttpServer } from "./server";
+import { broadcastWebSocketMessage } from "./ws";
 import { IPC_CHANNELS } from "../shared/ipcChannels";
 import { type AppConfig, isAppConfig } from "../shared/appConfig";
 import {
@@ -67,6 +69,11 @@ export function registerIpcHandlers(getOverlayWindow: () => BrowserWindow | null
 
   ipcMain.handle(IPC_CHANNELS.APP_STOP_CLIENT, () => {
     getOverlayWindow()?.webContents.send("ws-target", null);
+  });
+
+  ipcMain.handle(IPC_CHANNELS.COMMENTS_CLEAR, () => {
+    deleteAllComments();
+    broadcastWebSocketMessage({ type: "clear" });
   });
 
   ipcMain.handle(IPC_CHANNELS.OVERLAY_GET_DISPLAYS, () => {
